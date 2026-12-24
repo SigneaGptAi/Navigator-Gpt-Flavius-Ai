@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111f"><meta name="description" content="FLAVIUS NAVIGATOR LIVE — navigare globală bazată pe date OpenStreetMap."><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><title>FLAVIUS NAVIGATOR LIVE</title></head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-icon">FN</span><span><b>FLAVIUS NAVIGATOR LIVE</b><small>WORLD MAPS · ROUTES · GPS</small></span></a><div class="top-right"><span class="live-dot"></span><span class="live-label">ONLINE MAP</span><button id="installBtn" class="outline" hidden>Instalează</button></div></header>
+<main class="app">
+<section class="hero"><div><div class="eyebrow">NAVIGARE GLOBALĂ</div><h1>Drumul tău.<br><em>Oriunde în lume.</em></h1><p>Explorează harta lumii, caută orașe și adrese, găsește trasee și urmărește poziția GPS.</p></div><div class="hero-chip"><strong>WORLDWIDE</strong><small>Open map data</small></div></section>
+<section class="navigator">
+<div class="route-panel">
+<div class="panel-title"><span>◉</span> PLANIFICĂ TRASEUL</div>
+<label for="from">Punct de plecare</label><div class="field"><span class="pin start"></span><input id="from" placeholder="Locația mea sau oraș / adresă"></div>
+<div class="field-actions"><button id="useLocation" class="text-btn">◎ Folosește locația GPS</button><button id="swap" class="text-btn">⇅ Inversează</button></div>
+<label for="to">Destinație</label><div class="field"><span class="pin end"></span><input id="to" placeholder="Unde vrei să ajungi?"></div>
+<button id="routeBtn" class="route-btn">Caută și trasează ruta <span>→</span></button>
+<div class="drive-controls">
+<button id="startNav" class="drive-btn" disabled>▶ Pornește navigarea</button>
+<button id="voiceBtn" class="voice-btn" aria-pressed="false">🔊 Voce: oprită</button>
+</div>
+<div id="navStatus" class="nav-status" aria-live="polite">După calcularea rutei poți porni ghidarea GPS vocală.</div>
+<div id="routeStatus" class="status">Introdu destinația pentru a începe.</div>
+<div id="routeSummary" class="route-summary" hidden><div><b id="distance">—</b><small>DISTANȚĂ</small></div><div><b id="duration">—</b><small>DURATĂ ESTIMATĂ</small></div></div>
+<div id="steps" class="steps"></div>
+</div>
+<div class="map-panel"><div class="map-toolbar"><div><b>HARTA LUMII</b><small id="mapCaption">OpenStreetMap · date globale</small></div><div class="map-buttons"><button id="locateBtn" title="Centrează pe locația mea">◎</button><button id="zoomWorld" title="Arată lumea">🌐</button><button id="fullscreenBtn" title="Ecran complet">⛶</button></div></div><div id="map"></div><div class="map-attribution-note">Hartă © OpenStreetMap contributors · GPS doar cu acordul tău</div></div>
+</section>
+<section class="lower">
+<div class="info-card"><div class="info-icon">🌍</div><div><b>Hărți și orașe din toată lumea</b><p>Caută localități, străzi, adrese și puncte de interes din datele OpenStreetMap. Acoperirea depinde de contribuțiile disponibile în fiecare regiune.</p></div></div>
+<div class="info-card"><div class="info-icon">🧭</div><div><b>Trasee și orientare vocală</b><p>Ghidare vocală experimentală în browser, poziție GPS actualizată cât timp navigarea este activă și instrucțiuni de virare.</p></div></div>
+<div class="info-card"><div class="info-icon">📡</div><div><b>Ce înseamnă „live”</b><p>Poziția GPS se actualizează în timp real, iar harta se încarcă online. Traficul live, incidentele și închiderea străzilor nu sunt incluse fără un furnizor de date de trafic.</p></div></div>
+</section>
+<section class="notice"><b>Important pentru lansare comercială</b><p>Aplicația este un prototip web funcțional. Datele OpenStreetMap sunt deschise, dar serverele publice de hărți, căutare și rutare au limite și nu garantează disponibilitatea pentru trafic comercial. Înainte de lansarea pe piață, configurează furnizori potriviți sau găzduiește propriile servicii de hărți, geocodare și rutare. Detalii în README.</p></section>
+<footer>FLAVIUS NAVIGATOR LIVE · v2.0 · © OpenStreetMap contributors · Datele hărții: ODbL</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="./config.js"></script><script src="./app.js"></script>
+</body></html>
